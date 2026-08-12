@@ -35,14 +35,11 @@ core::mount_drives() {
 
 init_wsl_tools() {
     ! flag WSL && return
-     
+
     path.add '/mnt/c/rsl/platform-tools'
     path.add "$DOTNET_ROOT:$DOTNET_ROOT/tools:$HOME/.local/bin"
     _tmp_vspath=$(path.towsl 'C:\Program Files\Microsoft Visual Studio\18\Insiders\Common7\IDE')
-    [[ -d $_tmp_vspath ]] && path.add "$_tmp_vspath"
-    alias vsx='devenv.exe'
-
-    unset _tmp_vspath
+    alias vsx="${_tmp_vspath}/devenv.exe"
 
     WIN_USER="$(echo /mnt/c/Users/${USER}?)"
     DOWNLOADS="$WIN_USER/Downloads"

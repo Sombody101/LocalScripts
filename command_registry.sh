@@ -6,7 +6,9 @@ _PAD_SIZE=20
 #alias register_module='core::obsolete register_module regmod; regmod'
 obsolete register_module regmod
 
-regmod() {
+# There's no real reason for this to exist, I'm likely going to phase it out.
+alias 'regmod'=':'
+false && regmod() {
     core::hide_trace
     local export_mod=false module_name fn_list
 

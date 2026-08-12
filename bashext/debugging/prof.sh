@@ -1,8 +1,15 @@
 #!/bin/bash
 
+if [[ -f /usr/bin/time ]]; then
+    alias stime='/usr/bin/time'
+else
+    core::verbose "System does not have native time binary (/usr/bin/time)."
+fi
+
 prof.start() {
     export __PROFILER_RUN=running
     PROF_LOG="/tmp/prof-$$.log"
+    export __SPARE_PS4="$PS4"
     export PS4='+ [${EPOCHREALTIME}] [${BASH_SOURCE}:${LINENO}] '
     exec 4>&2 2>"$PROF_LOG"
     set -x
@@ -10,8 +17,9 @@ prof.start() {
 
 prof.stop() {
     set +x
+    PS4="$__SPARE_PS4"
     exec 2>&4 4>&-
-    unset __PROFILER_RUN
+    unset __PROFILER_RUN __SPARE_PS4
 }
 
 prof.show() {
@@ -71,11 +79,10 @@ prof.bench() {
     }
 
     echo "Running $iter times..."
-    local TIMEFORMAT='%3R,%3U,%3S'
+    #local TIMEFORMAT='%3R,%3U,%3S'
     local out=$(time { eval "for ((i=0;i<iter;++i)); do $2; done"; })
     echo "$out" | head -n -1
     out="$(echo "$out" | tail -1 | cut -d',' -f1)"
-    echo "Average time: $((out/iter))"
 }
 
 #regmod prof

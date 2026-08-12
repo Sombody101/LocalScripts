@@ -54,8 +54,8 @@ core::trace() {
     # BASH_SOURCE: File
     # BASH_LINENO: Line
     # FUNCNAME: Command
-    local file line command len="${#FUNCNAME[@]}" 
-    local bsrc="${BASH_SOURCE[len - 1]}" 
+    local file line command len="${#FUNCNAME[@]}"
+    local bsrc="${BASH_SOURCE[len - 1]}"
 
     [[ "$bsrc" == *"/.profile" ]] && ((len -= 2))
     [[ "$bsrc" == *"/.bashrc" ]] && ((len--))
@@ -132,7 +132,7 @@ core::verbose() {
 
 core::obsolete() {
     core::hide_trace
-    [[ ! "$1" ]] && { 
+    [[ ! "$1" ]] && {
         core::warn "Missing obsolete function name."
         return
     }

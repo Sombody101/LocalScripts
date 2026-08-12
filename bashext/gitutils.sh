@@ -1,6 +1,6 @@
 #!/bin/bash
 
-token() {
+flag WSL && token() {
     flag WSL || {
         core::error "Not WSL"
         return

@@ -1,6 +1,7 @@
 #!/bin/bash
 
-readonly ACTIVE_UIP="$HOME/.active_ui"
+mkdir -p "$HOME/.local"
+readonly ACTIVE_UIP="$HOME/.local/active_ui"
 
 [[ ! -f "$ACTIVE_UIP" ]] && {
     core::warn "No ACTIVE_UI : Creating one (Newest known)"

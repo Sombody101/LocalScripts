@@ -1,11 +1,5 @@
 #!/bin/bash
 
-[[ "$0" == "--help" || "$0" == "-h" ]] && {
-    echo 'Installs LocalScripts to start with .bashrc'
-    echo '  -r: Restart shell after installing (Replaces current shell process)'
-    echo
-}
-
 bash_rc="$HOME/.bashrc"
 LS=$(dirname "$(realpath "${BASH_SOURCE[0]}")")
 
@@ -20,61 +14,64 @@ exit_script() {
     fi
 }
 
-echo "Downloading utilities"
+check() {
+    local tool="$1" installer="$2"
 
-# shellcheck disable=SC1091
-source "$LS/utils/cum.sh"
-
-utils.install
-
-source "$LS/.extern-utils.sh"
-
-[[ ! -f "$bash_rc" ]] && {
-    echo "There is no .bashrc file!"
-    echo "Create one and try again."
-    exit_script
+    echo "Install $tool? [Y/n]"
+    read -pr "[y/n]: " yn
+    case $yn in
+        [Yy]*) "$installer"  ;;
+        [Nn]*) echo "Skipping." ;;
+    esac
 }
 
-echo "Adding .loader.bashrc to ~/.bashrc..."
-echo "Attempting localscripts import..."
-
-loader_path="$LS/.loader.bashrc"
-
-[[ ! -f "$loader_path" ]] && {
-    echo "Failed to start localscripts, installation failed."
-    exit_script 1
+bashrc_install() {
+    [[ ! -f "$bash_rc" ]] && {
+        echo "There is no .bashrc file!"
+        echo "Create one and try again."
+        exit_script
+    }
 }
 
-import_title="# Import LocalScripts"
-grep -q "$import_title" "$bash_rc" && {
-    echo -e "\n\n$import_title"
-    echo "if [[ \$NOLS ]]; then : Skipping LocalScripts;"
-    echo "elif [[ -d '$LS' && -f '$LS/.loader.bashrc' ]]; then"
-    echo "  source '$LS/.loader.bashrc'"
-    echo "else"
-    echo "  echo 'Unable to find .loader.bashrc!'"
-    echo "  echo 'Check if it was removed, or reinstall it from GitHub'"
-    echo "fi"
-} >>"$bash_rc"
+install_ls() {
+    echo "Adding .loader.bashrc to ~/.bashrc..."
+    echo "Attempting localscripts import..."
 
-[[ "$0" == "-r" ]] && {
-    # Restart shell
-    exec "$SHELL"
+    loader_path="$LS/.loader.bashrc"
+
+    [[ ! -f "$loader_path" ]] && {
+        echo "Failed to start localscripts, installation failed."
+        exit_script 1
+    }
+
+    import_title="# Import LocalScripts"
+    grep -q "$import_title" "$bash_rc" && {
+        echo -e "\n\n$import_title"
+        echo "if [[ \$NOLS ]]; then : Skipping LocalScripts;"
+        echo "elif [[ -d '$LS' && -f '$LS/.loader.bashrc' ]]; then"
+        echo "  source '$LS/.loader.bashrc'"
+        echo "else"
+        echo "  echo 'Unable to find .loader.bashrc!'"
+        echo "  echo 'Check if it was removed, or reinstall it from GitHub'"
+        echo "fi"
+    } >>"$bash_rc"
+
+    echo "LocalScripts installed."
 }
-
-echo "LocalScripts installed."
 
 install_flyline() {
     curl -sSfL https://github.com/HalFrgrd/flyline/releases/latest/download/install.sh | sh
 }
 
-echo "Install flyline? [Y/n]"
-read -p "[y/n]: " yn
-case $yn in
-    [Yy]*) return 0  ;;
-    [Nn]*) echo "No install." ;;
-esac
+echo "Downloading utilities"
 
-unset -f install_flyline
+# shellcheck disable=SC1091
+source "$LS/utils/cum.sh"
+source "$LS/.extern-utils.sh"
+
+install_ls
+check flyline install_flyline
+
+utils.install
 
 exit_script 0

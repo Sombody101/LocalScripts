@@ -4,12 +4,19 @@
 # Quick shell configurations
 #
 
+shopt -s extglob # could be a bad idea.
+
+test -r ~/.dircolors && eval "$(dircolors -b ~/.dircolors)"
+
 [[ "$DEBUG" ]] && set -x
 
-[[ ! "$__PROFILER_RUN" ]] && { 
+[[ ! $__PROFILER_RUN ]] && {
     # So the prompt never has colors bleeding from a previous command
     export PS1="\[\033[0m\]$PS1"
-    export PS4='#| \[$YELLOW\]$(basename ${BASH_SOURCE%.sh} 2>/dev/null):\[$RED\]${LINENO}:\[$(echo -ne "\e[38;2;255;165;0m")\]${FUNCNAME[0]// /:+ \[$NORM\]:}\[$CYAN\][${SHLVL},${BASH_SUBSHELL},$?]\[$NORM\]: '
+    export PS4='#\[$NORM\]| \[$YELLOW\]${BASH_SOURCE##*/}:\[$RED\]${LINENO}:\[\033[38;2;255;165;0m\]${FUNCNAME[0]// /:+ \[$NORM\]:}\[$CYAN\][${SHLVL},${BASH_SUBSHELL},$?]\[$NORM\]: '
+    #export PS4='#| \[$YELLOW\]{ _ps4tmp="${BASH_SOURCE##*/}";_ps4tmp=${_ps4tmp%.sh}; };${_ps4tmp}:\['"$RED"'\]${LINENO}:\[\033[38;2;255;165;0m\]${FUNCNAME[0]:+${FUNCNAME[0]}:}\['"$CYAN"'\][${SHLVL},${BASH_SUBSHELL},$?]\['"$NORM"'\]: '
+    #export PS4='#| \[$YELLOW\]$(basename ${BASH_SOURCE%.sh} 2>/dev/null):\[$RED\]${LINENO}:\[\033[38;2;255;165;0m\]${FUNCNAME[0]// /:+ \[$NORM\]:}\[$CYAN\][${SHLVL},${BASH_SUBSHELL},$?]\[$NORM\]: '
+    #export PS4='+(${BASH_SOURCE}:${LINENO}): ${FUNCNAME[0]:+${FUNCNAME[0]}(): }'
     #export PS4='\[${BLUE}\]$(printf "[%s] @%s " $(date +%T) $LINENO)\[${NORM}\]'
     #export PS4='\[$NORM\]# $(basename ${BASH_SOURCE}):${LINENO}: ${FUNCNAME}(): '
 }
@@ -26,7 +33,7 @@ case $(hostname) in
 *"SchoolLT") export sdev=TRUE ;; # School laptop
 *"Desktop") export hdev=TRUE ;;  # Home PC
 "server") export server=TRUE ;;  # Server
-*) export unknown=TRUE ;; # Anything else
+*) export unknown=TRUE ;;        # Anything else
 esac
 
 # Provides all "core" functions (warn, error, trace, etc)
@@ -39,10 +46,10 @@ source "$LS/core.sh"
 
 export PATH
 
-#if [[ "$(sudo -l -U "$USER")" =~ NOPASSWD ]]; then 
+#if [[ "$(sudo -l -U "$USER")" =~ NOPASSWD ]]; then
 #    alias ed='sudo nano'
 #else
-    alias ed="nano"
+alias ed="nano"
 #fi
 
 alias .cmds.sh='ed $LS/.cmds.sh'
@@ -59,15 +66,16 @@ alias a='ls -a'
 alias ca='c;a'
 alias cl='c;ls'
 alias la='ls -CFa'
-alias ref='exec $SHELL'
+alias ref='exec "$SHELL"'
+alias vsls='vs ~/?ocal?cripts'
 
 ###
 #* Main imports
 ###
 
 # shellcheck disable=SC1091
-source "$LS/utils/mimp.sh" # Provides 'using' and import commands
-source "$LS/.colorsheet.sh"            # Not a module, just variables
+source "$LS/utils/mimp.sh"  # Provides 'using' and import commands
+source "$LS/.colorsheet.sh" # Not a module, just variables
 
 using "utils/flags"
 
@@ -90,9 +98,7 @@ using "utils/text.sh"          # Provides 'Sprint' and 'array'
 using "utils/utils.sh"         # Misc commands for basic operations
 using "utils/prompt_setter.sh" # Sets the PS1 prompt (ui)
 using "remupd/git-recov.sh"    # Provides 'gitupdate'
-cmdchk flyline && {
-    using "utils/builtins/flyline.sh"
-}
+cmdchk flyline && using "utils/builtins/flyline.sh"
 
 flag WSL && {
     export DOTNET_ROOT="$HOME/.dotnet"
@@ -116,8 +122,8 @@ export DRIVE_BIN="$BACKS/bin"
 # Binary characters keep appearing in my main PCs history file.
 ! grep -qI . ~/.bash_history && {
     core::verbose "Cleaning bash history"
-    cat ~/.bash_history | col -b >~/.bash_history.spare
-    mv ~/.bash_history.spare ~/.bash_history
+    tr -d '\000-\010\013\014\016-\037' <~/.bash_history >~/.bash_history.spare &&
+        mv ~/.bash_history.spare ~/.bash_history
 }
 
 # Source the independent file for each computer if it's there

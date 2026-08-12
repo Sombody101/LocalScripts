@@ -65,12 +65,24 @@ vs() {
     : "bashext: vs"
     local file_path="${*:-.}"    
 
-    cmdchk codium && { (codium "$file_path"); return; }
-    cmdchk code && { (code "$file_path"); return; }
+    local editors=(
+        code
+        codium
+    )
+
+    for editor in "${editors[@]}"; do
+        cmdchk "$editor" && {
+            ("$editor" "$file_path")
+            return 0
+        }
+    done
+
     [[ -d "$file_path" ]] && { 
         core::error "No valid editor path found, and given path is a directory. nano fallback will not work."
         return; 
     }
+
+    nano "$file_path"
 }
 
 regload "$BACKS/bashext.sh"

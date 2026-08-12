@@ -71,23 +71,6 @@ array.contains() {
     [[ " ${array[*]} " =~ [[:space:]]${search_string}[[:space:]] ]]
 }
 
-string.isnum() {
-    [[ "$1" =~ ^[0-9]+$ ]]
-}
-
-string.isstr() {
-    [[ "$1" =~ ^[a-zA-z]+$ ]]
-}
-
-applyBackspaces() {
-    local input="$*" char
-
-    for ((i = 0; i < ${#input}; i++)); do
-        char="${input:i:1}"
-        string.isstr "$char"
-    done
-}
-
 findf() {
     local file="$1" # result # dir="${2:-.}"
 
