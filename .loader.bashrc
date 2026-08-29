@@ -7,7 +7,7 @@
 shopt -s extglob # could be a bad idea.
 
 LS="$(dirname "${BASH_SOURCE[0]}")"
-test -r ~/.dircolors && eval "$(dircolors -b "$LS/.dircolors")"
+test -r "$LS/.dircolors" && eval "$(dircolors -b "$LS/.dircolors")"
 
 [[ "$DEBUG" ]] && set -x
 
