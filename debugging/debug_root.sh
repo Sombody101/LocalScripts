@@ -1,10 +1,15 @@
 #!/bin/bash
 
+using debugging/track
+
 debug() {
+    [[ "$1" ]] && { 
+        debug-stop
+        return
+    }
+    
     export DEBUG=1
     set -x
-
-    [[ "$1" ]] && debug-stop
 }
 
 debug-stop() {

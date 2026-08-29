@@ -41,7 +41,6 @@ newnav home "$HOME"
 newnav main "/"
 
 using -space "$BACKS"
-using "commanderr/command_parser.sh"
 using "utils.sh"
 using "winalias.sh"
 using "debugging/verbose.sh"
@@ -55,8 +54,7 @@ flag WSL && {
     using "gitutils.sh"
 }
 
-# Reset namespace
-setspace
+setspace --reset
 
 # Cleanup
 unset qunalias

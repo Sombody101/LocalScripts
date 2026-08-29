@@ -23,52 +23,27 @@
 #7 – White
 
 # Text colors
-black() {
-    tput setaf 0
-}
+alias black='tput setaf 0'
+alias red='tput setaf 1'
+alias green='tput setaf 2'
+alias yellow='tput setaf 3'
+alias blue='tput setaf 4'
+alias magenta='tput setaf 5'
+alias cyan='tput setaf 6'
+alias white='tput setaf 7'
 
-red() {
-    tput setaf 1
-}
-
-green() {
-    tput setaf 2
-}
-
-yellow() {
-    tput setaf 3
-}
-
-blue() {
-    tput setaf 4
-}
-
-magenta() {
-    tput setaf 5
-}
-
-cyan() {
-    tput setaf 6
-}
-
-white() {
-    tput setaf 7
-}
-
-if tput colors >/dev/null || [[ "$FORCE_COLOR" ]]; then
-    BLACK="$(black)"
-    RED="$(red)"
-    GREEN="$(green)"
-    YELLOW="$(yellow)"
-    BLUE="$(blue)"
-    MAGENTA="$(magenta)"
-    CYAN="$(cyan)"
+tput colors >/dev/null || [[ "$FORCE_COLOR" ]] && {
+    export BLACK="$(black)" \
+    RED="$(red)" \
+    GREEN="$(green)" \
+    YELLOW="$(yellow)" \
+    BLUE="$(blue)" \
+    MAGENTA="$(magenta)" \
+    CYAN="$(cyan)" \
     WHITE="$(white)"
+}
 
-    export BLACK RED GREEN YELLOW BLUE MAGENTA CYAN WHITE
-fi
 # red, orange, yellow, green, blue, indigo, and violet
-
 alias _red='echo -ne "\e[38;2;255;0;0m"'
 alias _orange='echo -ne "\e[38;2;255;165;0m"'
 alias _yellow='echo -ne "\e[38;2;255;255;0m"'
@@ -78,112 +53,34 @@ alias _indigo='echo -ne "\e[38;2;75;0;130m"'
 alias _violet='echo -ne "\e[38;2;148;0;211m"'
 
 # Highlighted
-,black() {
-    tput smso
-    black
-}
-
-,red() {
-    tput smso
-    red
-}
-
-,green() {
-    tput smso
-    green
-}
-
-,yellow() {
-    tput smso
-    yellow
-}
-
-,blue() {
-    tput smso
-    blue
-}
-
-,magenta() {
-    tput smso
-    magenta
-}
-
-,cyan() {
-    tput smso
-    cyan
-}
-
-,white() {
-    tput smso
-    white
-}
+alias ,black='tput smso; black'
+alias ,red='tput smso; red'
+alias ,green='tput smso; green'
+alias ,yellow='tput smso; yellow'
+alias ,blue='tput smso; blue'
+alias ,magenta='tput smso; magenta'
+alias ,cyan='tput smso; cyan'
+alias ,white='tput smso; white'
 
 # Undo highlight
-.black() {
-    tput rmso
-    black
-}
-
-.red() {
-    tput rmso
-    red
-}
-
-.green() {
-    tput rmso
-    green
-}
-
-.yellow() {
-    tput rmso
-    yellow
-}
-
-.blue() {
-    tput rmso
-    blue
-}
-
-.magenta() {
-    tput rmso
-    magenta
-}
-
-.cyan() {
-    tput rmso
-    cyan
-}
-
-.white() {
-    tput rmso
-    white
-}
+alias .black='tput rmso; black'
+alias .red='tput rmso; red'
+alias .green='tput rmso; green'
+alias .yellow='tput rmso; yellow'
+alias .blue='tput rmso; blue'
+alias .magenta='tput rmso; magenta'
+alias .cyan='tput rmso; cyan'
+alias .white='tput rmso; white'
 
 # Accents
-bold() {
-    tput bold
-}
-
-underline() {
-    tput smul
-}
-
-,underline() {
-    tput rmul
-}
-
-dim() {
-    tput dim
-}
-
-rev() {
-    tput rev
-}
+alias bold='tput bold'
+alias underline='tput smul'
+alias ,underline='tput rmul'
+alias dim='tput dim'
+alias rev='tput rev'
 
 # Reset
-norm() {
-    tput sgr0
-}
+alias norm='tput sgr0'
 
 NORM="$(norm)"
 export NORM

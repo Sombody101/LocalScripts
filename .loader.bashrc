@@ -40,7 +40,7 @@ esac
 # shellcheck disable=SC1091
 source "$LS/core.sh"
 
-[[ "$WSL" && ! "$PATH" =~ "Microsoft VS Code" ]] && {
+[[ "$WSL" && ! "$PATH" =~ "VSC" ]] && {
     PATH="$PATH:/mnt/c/Program Files/VSCodium/bin"
 }
 
@@ -97,7 +97,6 @@ using "utils/cum"              # Cheap Utility Manager
 using "utils/text.sh"          # Provides 'Sprint' and 'array'
 using "utils/utils.sh"         # Misc commands for basic operations
 using "utils/prompt_setter.sh" # Sets the PS1 prompt (ui)
-using "remupd/git-recov.sh"    # Provides 'gitupdate'
 cmdchk flyline && using "utils/builtins/flyline.sh"
 
 flag WSL && {

@@ -8,11 +8,10 @@
 setspace() {
     local path="$*"
 
-    if [[ ! "$path" ]] || [[ "$path" == "--" ]]; then
-        # Reset path
-        export __using_path="$LS"
-        return 0
-    fi
+    [[ ! "$path" || "$path" == "--reset" ]] && {
+        export __using_path="${LS?}"
+        return
+    }
 
     export __using_path="$path"
 }
@@ -20,7 +19,7 @@ setspace() {
 alias getspace='echo "$__using_path"'
 setspace "$__using_path" # Reset namespace
 
-# Import 
+# Import
 using() {
     # using: Script managed importer
     core::hide_trace
@@ -36,9 +35,9 @@ using() {
     local file="$1"
 
     [[ "$file" == "-space" ]] && {
-        shift 1
-        export __using_path="$*"
-        return 0
+        shift
+        setspace "$*"
+        return
     }
 
     if [[ -f "$file" ]]; then
@@ -55,14 +54,22 @@ using() {
 
             core::warn "Found multiple scripts starting with '$file':"
             for item in "${scripts[@]}"; do
-                echo -e "\t$item"
+                echo -e "\t- $item"
             done
 
-            addmimp 2 "[deeppink4_1]atmp_path:[/]" "$file"
+            addmimp many "[deeppink4_1]atmp_path:[/]" "$file"
             return 1
         fi
 
         file="${scripts[0]}"
+
+        [[ "$file" == *\* ]] && {
+            file="${file%?}"
+            core::warn "Unable to find '$file'"
+            addmimp 1 "[deeppink4_1]atmp_path:[/]" "$file"
+            return 1
+        }
+
     else
         [[ "$2" != '-f' ]] && {
             core::warn "Unable to find '$file'"
@@ -70,11 +77,11 @@ using() {
             return 1
         }
 
-        addmimp 1 "[darkviolet]soft_path:[/]" "$file"
+        addmimp void "[darkviolet]soft_path:[/]" "$file"
         return 1
     fi
 
-    addmimp 0 "[dodgerblue]full_path:[/]" "$(realpath "$file")"
+    addmimp found "[dodgerblue]full_path:[/]" "$file" # "$(realpath "$file")"
 
     core::show_trace
     # shellcheck disable=SC1090
@@ -82,7 +89,7 @@ using() {
     local result="$?"
     core::hide_trace
     [[ ! "$result" -eq 0 ]] && {
-        addmimp 0 "[red]full_path: [[Script crashed][/]" "$(realpath "$file")"
+        addmimp found "[red]full_path: [[Script crashed][/]" "$file" # "$(realpath "$file")"
     }
 
     if [[ "$2" == '-o' ]]; then
@@ -96,7 +103,7 @@ MANAGED_LOADED=()
 addmimp() {
     [[ "$1" == "-h" ]] && {
         echo "managed_importer.sh: add_managed_import"
-        echo "  <arg1> : Status code [0|1|2 found|not found|found many]"
+        echo "  <arg1> : Status code [0|1|2, found|not found|found many]"
         echo "  <arg2> : Message"
         echo "  [arg2 == \$NULL => arg2<=>arg1]"
         return
@@ -114,13 +121,13 @@ addmimp() {
     fi
 
     case $status in
-    0) {
+    0 | found) {
         status="[steelblue1][[FOUND]"
     } ;;
-    1) {
+    1 | void) {
         status="[red][[VOID ]"
     } ;;
-    2) {
+    2 | many) {
         status="[red][[MANY ]"
     } ;;
     *) {
@@ -133,7 +140,7 @@ addmimp() {
     MANAGED_LOADED+=("$(gecho "$status $message [darkorange]$file"'[/]')")
 }
 
-# Same as 'loaded', but less involvment
+# Same as 'loaded', but less involvement
 alias mimports='array MANAGED_LOADED'
 
 LOADED=()
@@ -153,23 +160,3 @@ __add_reg() {
 }
 
 alias loaded='array LOADED'
-
-track() {
-    core::ignore_trace
-    local cmd="$1"
-    shift
-    core::show_trace
-
-    : "${CYAN}ENTER: $YELLOW$cmd$CYAN :ENTER$NORM"
-
-    core::ignore_trace
-    $cmd "$@"
-    local ret="$?"
-    core::show_trace
-
-    : "${CYAN}EXIT: $YELLOW$cmd$CYAN :EXIT$NORM"
-
-    core::ignore_trace
-    # return commands code
-    return "$ret"
-}

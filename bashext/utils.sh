@@ -18,7 +18,6 @@ path.prepend() {
 
 path.add() {
     core::hide_trace
-    core::verbose "Adding: $1"
     [[ ! "$1" ]] && {
         core::warn "No path given to add to \$PATH"
         return 1
@@ -92,25 +91,6 @@ lvar() {
     done
 }
 
-time.until_date() {
-    local target_date current_epoch target_epoch \
-        seconds months days hours minutes
-
-    target_date="$*"
-    current_epoch=$(date +%s)
-    target_epoch=$(date -d "$target_date" +%s)
-    seconds=$((target_epoch - current_epoch))
-    months=$((seconds / 2592000))
-    seconds=$((seconds % 2592000))
-    days=$((seconds / 86400))
-    seconds=$((seconds % 86400))
-    hours=$((seconds / 3600))
-    seconds=$((seconds % 3600))
-    minutes=$((seconds / 60))
-    seconds=$((seconds % 60))
-    echo "$months months, $days days, $hours hours, $minutes minutes, $seconds seconds"
-}
-
 time.seconds_until_date() {
     local target_date current_epoch target_epoch seconds
 
@@ -125,63 +105,6 @@ time.seconds_until_date() {
 flag HOME && {
     readonly D4D="/mnt/e/Downloads/hehehe/de4dot"
     alias d4d="$D4D/de4dot.exe"
-}
-
-watch() {
-    [[ ! "$*" ]] && {
-        core::warn "No input provided"
-    }
-
-    local type="$1"
-    local input="$2"
-
-    clear
-
-    case $type in
-    "-v") {
-        while :; do
-            tput cup 0 0
-            echo -e "${!input}\r"
-            sleep .5
-        done
-    } ;;
-    "-c") {
-        while :; do
-            tput cup 0 0
-            eval "$input"
-            echo -e "\r"
-            sleep .5
-        done
-    } ;;
-    esac
-}
-
-resetwsl() {
-    if which "cmd.exe" >/dev/null; then
-        echo "Resetting..."
-        cmd.exe /C "wsl.exe" "--shutdown" # Kill
-    else
-        core::warn "Failed to get powershell. Is this WSL and C:\\ mounted?"
-    fi
-}
-
-git.set-url() {
-    ! chelp "$1" "utils.sh: git.set-url: Assign a new remote for a github repo
-    git.set-url <remote name> <username> <project name>" && return
-
-    git rev-parse 2>"/dev/null" || {
-        core::warn "Not in github repo"
-        return
-    }
-
-    local name="$1" token="$(token git)" username="$2" projName="$3"
-
-    git remote set-url "$name" "https://$username:$token@github.com/$username/$projName.git" || {
-        core::error "Failed tot set remote url"
-        return
-    }
-
-    git remote -v
 }
 
 dir.sizes() {
