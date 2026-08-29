@@ -6,7 +6,8 @@
 
 shopt -s extglob # could be a bad idea.
 
-test -r ~/.dircolors && eval "$(dircolors -b ~/.dircolors)"
+LS="$(dirname "${BASH_SOURCE[0]}")"
+test -r ~/.dircolors && eval "$(dircolors -b "$LS/.dircolors")"
 
 [[ "$DEBUG" ]] && set -x
 
@@ -21,7 +22,6 @@ test -r ~/.dircolors && eval "$(dircolors -b ~/.dircolors)"
     #export PS4='\[$NORM\]# $(basename ${BASH_SOURCE}):${LINENO}: ${FUNCNAME}(): '
 }
 
-LS="$(dirname "${BASH_SOURCE[0]}")"
 
 # Disable variable escaping in shell
 shopt -s direxpand
