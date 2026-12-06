@@ -1,7 +1,18 @@
 #!/bin/bash
 
+[[ ! "$FORCE_DEBUG" ]] && {
+    echo "This script is incredibly broken. Set the variable 'FORCE_DEBUG' to run it."
+}
+
 bash_rc="$HOME/.bashrc"
 LS=$(dirname "$(realpath "${BASH_SOURCE[0]}")")
+
+while getopts "a" opt; do
+    case "$opt" in
+    a) readonly INSTALL_ALL=true ;;
+    *) echo "Unknown arg '$OPTARG'" ;;
+    esac
+done
 
 exit_script() {
     # In case someone sourced the file instead of running it with bash
@@ -17,20 +28,17 @@ exit_script() {
 check() {
     local tool="$1" installer="$2"
 
-    echo "Install $tool? [Y/n]"
-    read -pr "[y/n]: " yn
-    case $yn in
-        [Yy]*) "$installer"  ;;
-        [Nn]*) echo "Skipping." ;;
-    esac
-}
-
-bashrc_install() {
-    [[ ! -f "$bash_rc" ]] && {
-        echo "There is no .bashrc file!"
-        echo "Create one and try again."
-        exit_script
+    [[ "$INSTALL_ALL" ]] && {
+        "$installer"
+        return
     }
+
+    echo "Install $tool? [Y/n]"
+    read -p "[y/n]: " yn
+    case $yn in
+    [Yy]*) $installer ;;
+    [Nn]*) echo "Skipping." ;;
+    esac
 }
 
 install_ls() {
@@ -46,14 +54,17 @@ install_ls() {
 
     import_title="# Import LocalScripts"
     grep -q "$import_title" "$bash_rc" && {
-        echo -e "\n\n$import_title"
-        echo "if [[ \$NOLS ]]; then : Skipping LocalScripts;"
-        echo "elif [[ -d '$LS' && -f '$LS/.loader.bashrc' ]]; then"
-        echo "  source '$LS/.loader.bashrc'"
-        echo "else"
-        echo "  echo 'Unable to find .loader.bashrc!'"
-        echo "  echo 'Check if it was removed, or reinstall it from GitHub'"
-        echo "fi"
+        cat <<EOF
+
+$import_title
+if [[ \$NOLS ]]; then : Skipping LocalScripts;
+elif [[ -d '$LS' && -f '$LS/.loader.bashrc' ]]; then
+  source '$LS/.loader.bashrc'
+else"
+  echo 'Unable to find .loader.bashrc!'
+  echo 'Check if it was removed, or reinstall it from GitHub'
+fi
+EOF
     } >>"$bash_rc"
 
     echo "LocalScripts installed."
