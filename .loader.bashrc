@@ -37,7 +37,7 @@ case $(hostname) in
 esac
 
 # Provides all "core" functions (warn, error, trace, etc)
-# shellcheck disable=SC1091
+#shellcheck source=core.sh
 source "$LS/core.sh"
 
 [[ "$WSL" && ! "$PATH" =~ "VSC" ]] && {
@@ -47,9 +47,9 @@ source "$LS/core.sh"
 export PATH
 
 #if [[ "$(sudo -l -U "$USER")" =~ NOPASSWD ]]; then
-#    alias ed='sudo nano'
+alias ed='sudo nano'
 #else
-alias ed="nano"
+#alias ed="nano"
 #fi
 
 alias .cmds.sh='ed $LS/.cmds.sh'
@@ -66,7 +66,7 @@ alias a='ls -a'
 alias ca='c;a'
 alias cl='c;ls'
 alias la='ls -CFa'
-alias ref='exec "$SHELL"'
+alias ref='core::refresh_session'
 alias vsls='vs ~/?ocal?cripts'
 
 ###

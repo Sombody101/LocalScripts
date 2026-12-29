@@ -88,5 +88,5 @@ complete -F __ui_autocomplete ui
     ui "$ACTIVE_UI" !-r -s -f
 }
 
-# Keep script from returning 1
+# Keep script from returning err
 :

@@ -71,8 +71,11 @@ EOF
 }
 
 install_flyline() {
-    curl -sSfL https://github.com/HalFrgrd/flyline/releases/latest/download/install.sh | sh
+    # shellcheck disable=SC1090
+    source <(curl -sSfL https://flyline.sh/install)
 }
+
+#######################################################
 
 echo "Downloading utilities"
 

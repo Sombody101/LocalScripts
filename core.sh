@@ -1,4 +1,8 @@
 #!/bin/bash
+###
+# This file is sourced before all other tools, including `using`, so it must be minimalistic utilities. 
+###
+
 
 # DEFINE: FORCE_DEBUG # Forces xtrace logs, even if `core::hide_trace` is used on a function. Doesn't apply to `core::ignore_trace`
 
@@ -22,6 +26,10 @@ if ! cmdchk 'core::hide_trace'; then
     function core::ignore_trace() { :; }
     function core::show_trace() { :; }
 fi
+
+core::refresh_session() {
+    exec "$SHELL"
+}
 
 # Get a command stack trace (debugging)
 core::trace_legacy() {
@@ -87,13 +95,14 @@ core::create_config() {
 
 __print_log() {
     # "<color> [-s] <message>"
+    #   -s: silent. disables trace verbose
     core::hide_trace
 
     local color="$1" trace
     shift
 
-    if [[ "$2" == '-s' ]]; then
-        shift 2
+    if [[ "$1" == '-s' ]]; then
+        shift
     else
         trace="$(core::trace '3' '' ': ' "$1" :) "
     fi
@@ -102,17 +111,17 @@ __print_log() {
 }
 
 core::error() {
-    __print_log red "$@"
+    __print_log 'blinking bold red' "$@"
     return 4
 }
 
 core::warn() {
-    __print_log yellow "$@"
+    __print_log 'blinking yellow' "$@"
     return 3
 }
 
 core::info() {
-    __print_log deepskyblue "$@"
+    __print_log 'bold deepskyblue' "$@"
     return 0
 }
 
@@ -155,4 +164,4 @@ alias warn='core::obsolete warn core::warn; core::warn'
 alias error='core::obsolete error core::error; core::error'
 
 # Export basic logging functions
-export -f core::warn core::error core::info __print_log core::trace
+export -f core::warn core::error core::info core::success core::verbose core::obsolete __print_log core::trace

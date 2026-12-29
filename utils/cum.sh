@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Cheap Utility Manager
-# This file can't use LS/bashext utilities because it needs to be bare-minimum for use in 
+# This file can't use LS/bashext utilities because it needs to be bare-minimum for use in
 # the LS install script, other than the LS path variable (which can and should be set prior to use)
 
 utils.update() {
@@ -10,27 +10,25 @@ utils.update() {
 }
 
 utils.install() {
-    source "$LS/.extern-utils.sh"
+    [[ -v utils[@] ]] && source "$LS/.extern-utils.sh"
     for util in "${!utils[@]?}"; do
         util_dat="${utils[$util]}"
-        IFS='|' read -ar util <<< "$util_dat"
-        __utils.download "$util" "${util[0]}" "${util[1]}" 
+        IFS='|' read -ar util <<<"$util_dat"
+        __utils.download "$util" "${util[0]}" "${util[1]}"
     done
     unset utils
 }
 
 __utils.download() {
-    local name="$1" repo="$2" type="$3"
-    local arch
+    local name="$1" repo="$2" type="$3" arch
     __utils.get_arch || return
-
     case "$type" in
     "lib") __utils.download.lib ;;
     "util") __utils.download.util ;;
     esac
 }
 
-__utils.get_arch() {
+__utils.get_arch() { # -> `arch`
     case $(uname -m) in
     "x86_64") arch="x64" ;;
     "aarch64") arch="a64" ;;
@@ -43,7 +41,6 @@ __utils.get_arch() {
 }
 
 __utils.download.tool() {
-
 
     local local_bins="$HOME/.local/bin"
     local local_opts="$HOME/.local/opt"
@@ -63,15 +60,12 @@ __utils.download.tool() {
     }
 }
 
-
-
 __utils.download.lib() {
     :
 }
 
 __utils.download_util() {
     local repo="$1" util="$2" slink="$3" type="$4" arch release_data release_version url
-
 
     url=$(echo "$release_data" | jq -r ".assets[] | select(.name | contains(\"lin-${arch}\")) | .browser_download_url")
 
@@ -86,18 +80,17 @@ __utils.download_util() {
 
     case "$type" in
     util)
-    echo "Linking $util to $slink"
-    ln -sf "$download_bin" "$local_bins/$slink"
-    ;;
+        echo "Linking $util to $slink"
+        ln -sf "$download_bin" "$local_bins/$slink"
+        ;;
 
     lib)
-    sudo true || { 
-        echo "No sudo, can't install."
-        return 4
-    }
+        sudo true || {
+            echo "No sudo, can't install."
+            return 4
+        }
 
-    
-    ;;
+        ;;
 
     esac
 }
