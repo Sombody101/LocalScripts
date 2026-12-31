@@ -9,7 +9,7 @@ utils.update() {
 }
 
 utils.install() {
-    cmdchk jq || { echo "Missing jq"; return 1; }
+    command -v jq >/dev/null || { echo "Missing jq"; return 1; }
 
     local -A utils=()
     local extern_file="$LS/.extern-utils.sh"
