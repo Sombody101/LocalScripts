@@ -23,24 +23,28 @@
 #7 – White
 
 # Text colors
-alias black='tput setaf 0'
-alias red='tput setaf 1'
-alias green='tput setaf 2'
-alias yellow='tput setaf 3'
-alias blue='tput setaf 4'
-alias magenta='tput setaf 5'
-alias cyan='tput setaf 6'
-alias white='tput setaf 7'
-
-tput colors >/dev/null || [[ "$FORCE_COLOR" ]] && {
-    export BLACK="$(black)" \
-    RED="$(red)" \
-    GREEN="$(green)" \
-    YELLOW="$(yellow)" \
-    BLUE="$(blue)" \
-    MAGENTA="$(magenta)" \
-    CYAN="$(cyan)" \
-    WHITE="$(white)"
+! cmdchk tput && {
+    alias black='tput setaf 0'
+    alias red='tput setaf 1'
+    alias green='tput setaf 2'
+    alias yellow='tput setaf 3'
+    alias blue='tput setaf 4'
+    alias magenta='tput setaf 5'
+    alias cyan='tput setaf 6'
+    alias white='tput setaf 7'
+}
+# intentionally redundant: bash parser doesn't allow alias use in same block
+! cmdchk tput && {
+    tput colors >/dev/null || [[ "$FORCE_COLOR" ]] && {
+        export BLACK="$(black)" \
+        RED="$(red)" \
+        GREEN="$(green)" \
+        YELLOW="$(yellow)" \
+        BLUE="$(blue)" \
+        MAGENTA="$(magenta)" \
+        CYAN="$(cyan)" \
+        WHITE="$(white)"
+    }
 }
 
 # red, orange, yellow, green, blue, indigo, and violet
@@ -52,35 +56,37 @@ alias _blue='echo -ne "\e[38;2;0;0;255m"'
 alias _indigo='echo -ne "\e[38;2;75;0;130m"'
 alias _violet='echo -ne "\e[38;2;148;0;211m"'
 
-# Highlighted
-alias ,black='tput smso; black'
-alias ,red='tput smso; red'
-alias ,green='tput smso; green'
-alias ,yellow='tput smso; yellow'
-alias ,blue='tput smso; blue'
-alias ,magenta='tput smso; magenta'
-alias ,cyan='tput smso; cyan'
-alias ,white='tput smso; white'
+! cmdchk tput && {
+    # Highlighted
+    alias ,black='tput smso; black'
+    alias ,red='tput smso; red'
+    alias ,green='tput smso; green'
+    alias ,yellow='tput smso; yellow'
+    alias ,blue='tput smso; blue'
+    alias ,magenta='tput smso; magenta'
+    alias ,cyan='tput smso; cyan'
+    alias ,white='tput smso; white'
 
-# Undo highlight
-alias .black='tput rmso; black'
-alias .red='tput rmso; red'
-alias .green='tput rmso; green'
-alias .yellow='tput rmso; yellow'
-alias .blue='tput rmso; blue'
-alias .magenta='tput rmso; magenta'
-alias .cyan='tput rmso; cyan'
-alias .white='tput rmso; white'
+    # Undo highlight
+    alias .black='tput rmso; black'
+    alias .red='tput rmso; red'
+    alias .green='tput rmso; green'
+    alias .yellow='tput rmso; yellow'
+    alias .blue='tput rmso; blue'
+    alias .magenta='tput rmso; magenta'
+    alias .cyan='tput rmso; cyan'
+    alias .white='tput rmso; white'
 
-# Accents
-alias bold='tput bold'
-alias underline='tput smul'
-alias ,underline='tput rmul'
-alias dim='tput dim'
-alias rev='tput rev'
+    # Accents
+    alias bold='tput bold'
+    alias underline='tput smul'
+    alias ,underline='tput rmul'
+    alias dim='tput dim'
+    alias rev='tput rev'
 
-# Reset
-alias norm='tput sgr0'
+    # Reset
+    alias norm='tput sgr0'
+}
 
 NORM="$(norm)"
 export NORM

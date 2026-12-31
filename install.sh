@@ -1,9 +1,5 @@
 #!/bin/bash
 
-[[ ! "$FORCE_DEBUG" ]] && {
-    echo "This script is incredibly broken. Set the variable 'FORCE_DEBUG' to run it."
-}
-
 bash_rc="$HOME/.bashrc"
 LS=$(dirname "$(realpath "${BASH_SOURCE[0]}")")
 

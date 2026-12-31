@@ -154,7 +154,19 @@ core::obsolete() {
     }
     core::show_trace
 
-    __print_log yellow "obsolete call to '$1', replace with '$2'"
+    __print_log 'bold yellow' "obsolete call to '$1', replace with '$2'"
+    return 101
+}
+
+core::removed() {
+    core::hide_trace
+    [[ ! "$1" ]] && {
+        core::error "Missing removed function name."
+        return
+    }
+    core::show_trace
+
+    __print_log 'bold yellow' "call to removed command '$1'"
     return 101
 }
 
@@ -162,6 +174,8 @@ obsolete() {
     # shellcheck disable=SC2139
     alias "$1"="core::obsolete '$1' '$2'; $2"
 }
+
+# There won't be a shorthand for `core::removed` as it would likely overlap a pre-existing command on a system.
 
 alias warn='core::obsolete warn core::warn; core::warn'
 alias error='core::obsolete error core::error; core::error'

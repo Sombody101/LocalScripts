@@ -2,7 +2,7 @@
 
 # Color creator
 
-readonly COLOR_SHEET="$LS/.bcolorsheet.sh"
+[[ "$COLOR_SHEET" ]] || readonly COLOR_SHEET="${LS}/.bcolorsheet.sh"
 using "$COLOR_SHEET" -f
 
 colors.make() {
@@ -38,7 +38,7 @@ colors.make() {
     # shellcheck source=/dev/null
     source "$COLOR_SHEET"
 
-    echo "${!name}$name$NORM"
+    echo "${!name}${name}${NORM?}"
 }
 
 colors.remove() {

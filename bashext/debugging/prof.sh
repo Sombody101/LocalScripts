@@ -80,10 +80,11 @@ prof.bench() {
 
     echo "Running $iter times..."
     #local TIMEFORMAT='%3R,%3U,%3S'
-    local out=$(time { eval "for ((i=0;i<iter;++i)); do $2; done"; })
+    local out=$(
+        time { 
+            eval "for ((i=0;i<iter;++i)); do $2; done"; 
+        }
+    )
     echo "$out" | head -n -1
     out="$(echo "$out" | tail -1 | cut -d',' -f1)"
 }
-
-#regmod prof
-#export -f prof.start prof.stop
