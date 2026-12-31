@@ -23,7 +23,7 @@
 #7 – White
 
 # Text colors
-! cmdchk tput && {
+cmdchk tput && {
     alias black='tput setaf 0'
     alias red='tput setaf 1'
     alias green='tput setaf 2'
@@ -34,7 +34,7 @@
     alias white='tput setaf 7'
 }
 # intentionally redundant: bash parser doesn't allow alias use in same block
-! cmdchk tput && {
+cmdchk tput && {
     tput colors >/dev/null || [[ "$FORCE_COLOR" ]] && {
         export BLACK="$(black)" \
         RED="$(red)" \
@@ -56,7 +56,7 @@ alias _blue='echo -ne "\e[38;2;0;0;255m"'
 alias _indigo='echo -ne "\e[38;2;75;0;130m"'
 alias _violet='echo -ne "\e[38;2;148;0;211m"'
 
-! cmdchk tput && {
+cmdchk tput && {
     # Highlighted
     alias ,black='tput smso; black'
     alias ,red='tput smso; red'
