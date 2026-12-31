@@ -84,7 +84,10 @@ source "$LS/utils/cum.sh"
 source "$LS/.extern-utils.sh"
 
 install_ls
-check flyline install_flyline
+{
+    command -v flyline 2>/dev/null ||
+        [[ -f "$HOME/.local/lib/libflyline.so" ]]
+} && check flyline install_flyline
 
 utils.install
 
