@@ -1,8 +1,7 @@
 #!/bin/bash
 ###
-# This file is sourced before all other tools, including `using`, so it must be minimalistic utilities. 
+# This file is sourced before all other tools, including `using`, so it must be minimalistic utilities.
 ###
-
 
 # DEFINE: FORCE_DEBUG # Forces xtrace logs, even if `core::hide_trace` is used on a function. Doesn't apply to `core::ignore_trace`
 
@@ -11,6 +10,10 @@
 # Check if a command exists
 cmdchk() {
     command -v "$1" &>/dev/null
+}
+
+cmdchkerr() {
+    cmdchk "$1" || core::error "$2"
 }
 
 # shellcheck disable=SC2142

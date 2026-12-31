@@ -9,6 +9,8 @@ utils.update() {
 }
 
 utils.install() {
+    cmdchk jq || { echo "Missing jq"; return 1; }
+
     local -A utils=()
     local extern_file="$LS/.extern-utils.sh"
     local name spec repo kind
@@ -36,9 +38,7 @@ __utils.get_arch() {
 }
 
 __utils.install_entry() {
-    local name="$1"
-    local repo="$2"
-    local kind="$3"
+    local name="$1" repo="$2" kind="$3"
     local arch api_url release_json tag version_dir asset_url archive_path
 
     arch="$(__utils.get_arch)" || return 1
