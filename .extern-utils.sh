@@ -5,6 +5,6 @@
 #
 
 declare -A utils=(
-    ["lsbe"]="Sombody101/lsbe|util"
-    ["gecho"]="Sombody101/rgecko|lib"
+    ["lsbe"]="Sombody101/lsbe|lib"
+    ["gecho"]="Sombody101/rgecko|util"
 )
