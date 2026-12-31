@@ -87,7 +87,7 @@ install_ls
 {
     command -v flyline 2>/dev/null ||
         [[ -f "$HOME/.local/lib/libflyline.so" ]]
-} && check flyline install_flyline
+} || check flyline install_flyline
 
 utils.install
 
