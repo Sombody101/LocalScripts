@@ -60,7 +60,7 @@ $import_title
 if [[ \$NOLS ]]; then : Skipping LocalScripts;
 elif [[ -d '$LS' && -f '$LS/.loader.bashrc' ]]; then
   source '$LS/.loader.bashrc'
-else"
+else
   echo 'Unable to find .loader.bashrc!'
   echo 'Check if it was removed, or reinstall it from GitHub'
 fi
