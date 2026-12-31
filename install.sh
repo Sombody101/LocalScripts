@@ -43,17 +43,17 @@ check() {
 
 install_ls() {
     echo "Adding .loader.bashrc to ~/.bashrc..."
-    echo "Attempting localscripts import..."
 
-    loader_path="$LS/.loader.bashrc"
+    local loader_path="$LS/.loader.bashrc"
 
     [[ ! -f "$loader_path" ]] && {
         echo "Failed to start localscripts, installation failed."
         exit_script 1
     }
 
-    import_title="# Import LocalScripts"
-    grep -q "$import_title" "$bash_rc" && {
+    local import_title="# Import LocalScripts"
+    grep -q "$import_title" "$bash_rc" || {
+        local state="already "
         cat <<EOF
 
 $import_title
@@ -67,7 +67,7 @@ fi
 EOF
     } >>"$bash_rc"
 
-    echo "LocalScripts installed."
+    echo "LocalScripts ${state}installed."
 }
 
 install_flyline() {
